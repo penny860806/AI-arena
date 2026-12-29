@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI MODEL CLINIC｜模型研究診療室</title>
+<style>
+:root{--navy:#14283c;--muted:#647789;--teal:#087f77;--teal2:#0fa696;--mint:#e9f7f3;--line:#dce5e8;--paper:#fff;--bg:#f4f7f8;--amber:#a26116;--radius:18px;--shadow:0 5px 22px #16384a09}*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--navy);background:var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #24b7a8;outline-offset:3px}a{color:var(--teal)}.shell{display:grid;grid-template-columns:246px minmax(0,1fr);min-height:100vh}.sidebar{background:#14283c;color:#c9dae3;padding:30px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:24px}.brand{display:flex;gap:12px;align-items:center;padding:0 10px}.brandmark{width:43px;height:43px;border-radius:12px;background:#25b7a1;color:#102e39;display:grid;place-items:center;font-size:29px;font-weight:800;box-shadow:0 0 0 5px #25b7a11c}.brand strong{display:block;color:#fff;font-size:15px;letter-spacing:.05em;line-height:1.3}.brand small{font-size:11px;color:#9db9c4}.nav{display:grid;gap:6px}.nav button{border:0;border-radius:10px;text-align:left;background:none;color:#b6ccd7;padding:13px 14px;display:flex;align-items:center;gap:10px;font-weight:650}.nav button[aria-selected=true]{background:#24495a;color:#fff;box-shadow:inset 3px 0 #35d2b8}.nav button:hover{background:#24495a}.navnum{font-size:12px;color:#78bbb5;font-variant-numeric:tabular-nums}.privacy{margin-top:auto;font-size:12px;padding:16px;border:1px solid #3b5361;border-radius:12px;color:#b6ccd7}.privacy button{margin-top:10px;color:#d2e7e9;background:transparent;border:1px solid #5b7983;border-radius:8px;padding:6px 11px;width:100%}.main{min-width:0;max-width:1320px;padding:32px 42px 60px;margin:0 auto;width:100%}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;font-size:13px;color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #cce7df;background:#edf8f4;color:var(--teal);font-size:12px;border-radius:30px;padding:4px 10px;font-weight:650}.dot{height:7px;width:7px;border-radius:50%;background:#18a88b;display:inline-block}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#113345,#13534f);border-radius:22px;padding:30px 34px;margin-bottom:24px;color:#f3fffc}.hero:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #b5e9d033;border-radius:50%;right:-80px;top:-110px;box-shadow:0 0 0 36px #bbf0d70f,0 0 0 74px #bbf0d709;pointer-events:none}.hero h1{font-size:clamp(25px,4vw,37px);margin:3px 0 8px;line-height:1.25;letter-spacing:-.02em}.hero p{max-width:680px;margin:0;color:#c6dfdc;font-size:14px;position:relative;z-index:1}.eyebrow{color:#87e2cd;letter-spacing:.14em;font-size:11px;font-weight:750}.section{display:none}.section.active{display:block}.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:var(--shadow);margin-bottom:20px}.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.sectiontitle h2{font-size:20px;line-height:1.35;margin:0}.sectiontitle p{margin:4px 0 0;color:var(--muted);font-size:13px}.step{color:var(--teal);font-size:12px;font-weight:800;margin-right:8px}.tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.task{position:relative;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left;color:var(--navy);padding:16px;min-height:113px;transition:background .15s,border .15s}.task:hover{border-color:#85c9bb;background:#f9fdfc}.task[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#eef8f5}.task b{display:block;font-size:15px;margin:8px 0 3px}.task small{display:block;color:var(--muted);line-height:1.45;font-size:12px}.taskmark{font-weight:800;color:var(--teal);font-size:20px;line-height:1}.selectedmark{display:none;position:absolute;right:12px;top:12px;color:var(--teal);font-size:14px}.task[aria-pressed=true] .selectedmark{display:block}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.span2{grid-column:1/-1}.field{display:grid;gap:5px;min-width:0}.field label,.label{font-size:13px;font-weight:700;color:#344c5e}.field small,.hint{font-size:12px;color:var(--muted)}input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid #cfdbdf;border-radius:9px;background:#fbfcfd;color:var(--navy)}textarea{resize:vertical;min-height:82px}input::placeholder,textarea::placeholder{color:#8a9aa5}.modebox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.mode{border:1px solid var(--line);border-radius:11px;padding:11px;display:flex;align-items:flex-start;gap:7px;cursor:pointer;font-size:13px}.mode:has(input:checked){border-color:var(--teal);background:var(--mint)}.mode input{accent-color:var(--teal);margin-top:5px}.mode small{display:block;color:var(--muted);font-size:11px}.btns{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);color:var(--navy);background:#fff;border-radius:9px;padding:9px 15px;text-decoration:none;font-weight:700;font-size:13px;white-space:normal}.btn:hover{background:#eef5f5}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.primary:hover{background:#05685f}.btn.danger{color:#a44740}.btn:disabled{opacity:.5;cursor:not-allowed}.promptarea{font-family:inherit;font-size:13px;min-height:220px;line-height:1.65;background:#f6faf9!important}.note{border-left:3px solid #35ae98;background:#eef8f5;padding:11px 13px;border-radius:0 9px 9px 0;font-size:13px;color:#326259;margin:12px 0}.note.warn{border-color:#d6a145;background:#fffaee;color:#795519}.pathcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pathcard{padding:16px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:8px}.pathcard h3{margin:0;font-size:16px}.pathcard p{margin:0;color:var(--muted);font-size:13px}.pathcard .btn{margin-top:auto;align-self:flex-start}.tag{font-size:11px;display:inline-block;align-self:flex-start;color:var(--teal);font-weight:750;background:var(--mint);padding:2px 8px;border-radius:6px}.tag.mid{background:#eaf0fb;color:#315d9e}.tag.adv{background:#fff3df;color:#9a631a}.resultcard{background:#f7fafb;border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px}.resultcard h3{margin:0 0 6px;font-size:17px}.listitem{border-top:1px solid var(--line);padding:14px 0}.listitem:first-child{border-top:none}.listitem h3{margin:0;font-size:15px}.listitem p{margin:6px 0;color:var(--muted);white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.listitem dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.listitem dt{font-size:11px;color:var(--muted)}.listitem dd{margin:0;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.stat{background:#f0f7f6;border-radius:10px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums}.empty{text-align:center;padding:24px;color:var(--muted);border:1px dashed var(--line);border-radius:12px}canvas{width:100%;height:235px;display:block}.toast{position:fixed;bottom:22px;right:24px;max-width:min(460px,90vw);padding:13px 18px;background:#173c45;color:white;border-radius:10px;box-shadow:0 9px 24px #0002;z-index:20;display:none}.toast.show{display:block}.footer{font-size:12px;color:var(--muted);margin-top:20px}.links{display:flex;gap:14px;flex-wrap:wrap}.inlinehead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.rowgap{margin-top:15px}.hidden{display:none!important}.checkrow{display:flex;gap:8px;align-items:flex-start;font-size:13px}.checkrow input{margin-top:5px;accent-color:var(--teal)}
+@media(max-width:900px){.shell{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:24px 10px}.main{padding:24px}.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.modebox{grid-template-columns:1fr}.brand{padding:0 5px}.brandmark{width:34px;height:34px;font-size:22px}.brand strong{font-size:12px}}
+@media(max-width:640px){.shell{display:block}.sidebar{position:static;height:auto;padding:14px 15px;gap:13px}.brandmark{width:34px;height:34px}.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.nav button{padding:8px 4px;text-align:center;justify-content:center;font-size:11px;gap:3px}.navnum{display:none}.privacy{display:none}.main{padding:17px 12px 40px}.topline{margin-bottom:12px;font-size:11px}.hero{padding:23px 20px}.hero h1{font-size:28px}.panel{padding:16px;border-radius:14px}.grid2,.pathcards{grid-template-columns:1fr}.span2{grid-column:auto}.tasks{gap:8px}.task{padding:12px;min-height:112px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:16px}.sectiontitle{align-items:flex-start}.modebox{grid-template-columns:1fr}.btn{padding:9px 11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><div class="brandmark" aria-hidden="true">✚</div><div><strong>AI MODEL<br>CLINIC</strong><small>AI ARENA · Lesson 04</small></div></div>
+<nav class="nav" aria-label="研究功能" role="tablist">
+<button data-panel="clinic" role="tab" aria-controls="clinic" aria-selected="true"><span class="navnum">01</span> 模型問診</button>
+<button data-panel="tasks" role="tab" aria-controls="tasks" aria-selected="false"><span class="navnum">02</span> 研究任務</button>
+<button data-panel="experiment" role="tab" aria-controls="experiment" aria-selected="false"><span class="navnum">03</span> 實驗設計</button>
+<button data-panel="journal" role="tab" aria-controls="journal" aria-selected="false"><span class="navnum">04</span> 研究日誌</button>
+</nav>
+<div class="privacy">本頁不連接資料庫或 AI API。研究資料預設僅保留於當前頁面，重新整理前請先匯出。<button data-clear>離開診療室／清除</button></div>
+</aside>
+<main class="main">
+<div class="topline"><span>AI ARENA / Lesson 04</span><span class="pill"><span class="dot"></span> 獨立研究工具</span></div>
+<header class="hero">
+<span class="eyebrow">MODEL RESEARCH STUDIO</span>
+<h1>模型研究診療室</h1>
+<p>不是每次改良都會提高準確率。找到問題、提出假設、設計實驗，再用真實結果決定下一步。</p>
+</header>
+<section class="section active" id="clinic" role="tabpanel" aria-label="模型問診">
+<div class="panel"><div class="sectiontitle"><div><h2><span class="step">01</span>選擇今天的門診</h2><p>找出你最想解決的問題。</p></div></div>
+<div class="tasks" id="taskButtons"></div></div>
+<div class="panel">
+<div class="sectiontitle"><div><h2><span class="step">02</span>模型病歷</h2><p>不知道的欄位可以留空，不需要輸入姓名或學號。</p></div></div>
+<form id="clinicForm">
+<div class="grid2">
+<div class="field"><label for="model">目前的分類模型</label><select id="model"><option>1-NN</option><option selected>KNN</option><option>Weighted KNN</option><option>平均模板法</option><option>混合模型</option><option>自訂模型／不確定</option></select></div>
+<div class="field"><label for="distance">距離公式</label><select id="distance"><option>不確定／不適用</option><option>平方歐氏距離</option><option>曼哈頓距離</option><option>切比雪夫距離</option><option>自訂距離</option></select></div>
+<div class="field"><label for="k">K 值（選填）</label><input id="k" type="number" min="1" max="5000" step="1" placeholder="例如 3"></div>
+<div class="field"><label for="pre">影像前處理</label><input id="pre" placeholder="例如 無、正規化、二值化 T=8"></div>
+<div class="field"><label for="acc">準確率（%）</label><input id="acc" type="number" min="0" max="100" step="any" placeholder="例如 83.6"></div>
+<div class="field"><label for="runtime">執行時間（ms）</label><input id="runtime" type="number" min="0" step="any" placeholder="例如 120"></div>
+<div class="field span2"><label for="dataset">實驗室測資版本</label><input id="dataset" placeholder="請填寫 AI ARENA 顯示的版本名稱"></div>
+<div class="field span2"><label for="problem">目前的困難／曾嘗試的方法</label><textarea id="problem" rows="3" placeholder="例如 K 從 3 改成 5 後準確率下降；不知道下一步可以做什麼。"></textarea></div>
+<div class="field span2"><label for="code">程式碼或研究紀錄（選填）</label><textarea id="code" rows="5" placeholder="可貼上與問題相關的程式區塊，也可在 Gemini 對話中另外提供。請勿貼入個資、金鑰或正式隱藏測資。"></textarea></div>
+</div>
+<div class="rowgap label">指導模式</div>
+<div class="modebox rowgap">
+<label class="mode"><input type="radio" name="mode" value="引導模式" checked><span><b>引導模式</b><small>提問與生活化比喻</small></span></label>
+<label class="mode"><input type="radio" name="mode" value="實作模式"><span><b>實作模式</b><small>流程、虛擬碼、局部提示</small></span></label>
+<label class="mode"><input type="radio" name="mode" value="研究模式"><span><b>研究模式</b><small>深入分析、進階實驗</small></span></label>
+</div>
+<div class="btns rowgap"><button class="btn primary" type="submit">產生我的研究 Prompt →</button><button class="btn" type="button" id="resetClinic">重設病歷</button></div>
+</form></div>
+<div class="panel" id="promptPanel">
+<div class="sectiontitle"><div><h2><span class="step">03</span>開始 AI 問診</h2><p>複製指令到自己的 AI 帳號，網站不會自動傳送資料。</p></div></div>
+<textarea id="prompt" class="promptarea" readonly aria-label="研究 Prompt" placeholder="完成模型病歷後，按下產生 Prompt。"></textarea>
+<div class="btns rowgap"><button class="btn primary" id="copyPrompt" disabled>複製 Prompt</button><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">開啟 Gemini ↗</a><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">開啟 ChatGPT ↗</a></div>
+<div class="note">完成 AI 對話後，回到「實驗設計」記錄你選擇的研究問題。實際成績請以 AI ARENA 的評測為準。</div>
+</div>
+</section>
+<section class="section" id="tasks" role="tabpanel" aria-label="研究任務" aria-hidden="true">
+<div class="panel"><div class="sectiontitle"><div><h2>研究技能樹</h2><p>按自己的能力選擇挑戰；每次只驗證一個主要改變。</p></div></div>
+<div class="btns"><label class="label" for="difficulty">難度</label><select id="difficulty" style="width:auto"><option value="all">全部任務</option><option value="初階">初階</option><option value="中階">中階</option><option value="進階">進階</option></select><button class="btn primary" id="drawTask">抽一張研究任務</button></div>
+<div id="drawResult" class="resultcard hidden" aria-live="polite"></div>
+<div id="taskCards" class="pathcards rowgap"></div></div>
+</section>
+<section class="section" id="experiment" role="tabpanel" aria-label="實驗設計" aria-hidden="true">
+<div class="panel"><div class="sectiontitle"><div><h2>設計你的下一個實驗</h2><p>先提出假設，再測試；不要先看答案才捏造原因。</p></div></div>
+<form id="experimentForm">
+<div class="grid2">
+<div class="field span2"><label for="question">研究問題 *</label><input id="question" required placeholder="例如：二值化能減少亮度差異嗎？"></div>
+<div class="field span2"><label for="hypothesis">研究假設 *</label><textarea id="hypothesis" required placeholder="我認為……因為……如果改變……預期會……"></textarea></div>
+<div class="field"><label for="control">對照組（原本模型）*</label><textarea id="control" required placeholder="例如 K=3、平方歐氏、無前處理"></textarea></div>
+<div class="field"><label for="variant">實驗組（本次改良）*</label><textarea id="variant" required placeholder="例如加入二值化，T=8"></textarea></div>
+<div class="field"><label for="variable">操縱變因 *</label><input id="variable" required placeholder="本次只修改的主要因素"></div>
+<div class="field"><label for="fixed">控制變因 *</label><input id="fixed" required placeholder="訓練資料、測資版本、K 值等"></div>
+<div class="field span2"><label for="risk">可能的缺點</label><textarea id="risk" placeholder="例如門檻太高，細筆畫可能消失。"></textarea></div>
+<div class="field span2"><label for="expDataset">實驗室測資版本 *</label><input id="expDataset" required placeholder="相同版本才能公平比較"></div>
+</div>
+<div class="note">訓練影像與待辨識影像應使用相同的前處理方式。不要使用待辨識影像的正解，也不要依賴正式競賽的隱藏測資。</div>
+<div class="btns"><button class="btn primary" type="submit">產生實驗設計諮詢 Prompt</button><button class="btn" id="toJournal" type="button">將實驗帶入日誌 →</button></div>
+</form>
+<textarea id="expPrompt" class="promptarea rowgap" readonly aria-label="實驗諮詢 Prompt" placeholder="產生後可請 AI 檢查你的實驗設計。" rows="6"></textarea>
+<button class="btn rowgap" id="copyExp" disabled>複製實驗諮詢 Prompt</button></div>
+</section>
+<section class="section" id="journal" role="tabpanel" aria-label="研究日誌" aria-hidden="true">
+<div class="panel"><div class="sectiontitle"><div><h2>新增一筆真實實驗紀錄</h2><p>失敗的實驗也是成果；請填入實際評測數據。</p></div></div>
+<form id="journalForm"><div class="grid2">
+<div class="field"><label for="jversion">模型版本 *</label><input id="jversion" required placeholder="例如 v3"></div>
+<div class="field"><label for="jdataset">測資版本 *</label><input id="jdataset" required placeholder="例如 lab_distance_v1"></div>
+<div class="field span2"><label for="jquestion">研究問題／假設 *</label><textarea id="jquestion" required></textarea></div>
+<div class="field span2"><label for="jchange">模型方法與修改內容 *</label><textarea id="jchange" required></textarea></div>
+<div class="field"><label for="jbefore">對照組準確率（%）</label><input id="jbefore" type="number" min="0" max="100" step="any"></div>
+<div class="field"><label for="jacc">實驗組準確率（%）*</label><input id="jacc" type="number" min="0" max="100" step="any" required></div>
+<div class="field"><label for="jtimebefore">對照組時間（ms）</label><input id="jtimebefore" type="number" min="0" step="any"></div>
+<div class="field"><label for="jtime">實驗組時間（ms）</label><input id="jtime" type="number" min="0" step="any"></div>
+<div class="field span2"><label for="jconclusion">觀察與分析</label><textarea id="jconclusion" placeholder="結果符合假設嗎？有哪些其他可能的解釋？"></textarea></div>
+<div class="field span2"><label for="jnext">下一步研究方向</label><textarea id="jnext"></textarea></div></div>
+<div class="btns rowgap"><button class="btn primary" type="submit" id="saveJournal">加入研究日誌</button><button class="btn hidden" type="button" id="cancelEdit">取消編輯</button></div>
+</form></div>
+<div class="panel"><div class="sectiontitle"><div><h2>模型進化歷程</h2><p>只比較同一測資版本；圖表不混用不同版本的準確率。</p></div></div>
+<div class="field"><label for="chartDataset">顯示測資版本</label><select id="chartDataset"><option value="">尚無紀錄</option></select></div>
+<div class="stats" id="stats"></div><canvas id="chart" role="img" aria-label="指定測資版本的準確率趨勢圖"></canvas><div class="hint" id="chartDesc"></div>
+<div id="journalList" class="rowgap"></div>
+<div class="btns rowgap">
+<button class="btn primary" id="exportMd">匯出 Markdown</button><button class="btn" id="exportCsv">匯出 CSV</button><button class="btn" id="exportJson">備份 JSON</button><button class="btn" id="importJson">匯入 JSON</button><input type="file" id="jsonFile" accept=".json,application/json" hidden>
+</div>
+<div class="note warn">研究紀錄只存在目前頁面記憶體。關閉或重新整理前請下載 JSON 備份；下次可匯入後繼續研究。Markdown 和 CSV 適合交作業。</div></div>
+</section>
+<footer class="footer"><div class="links"><a href="https://hackmd.io/@yuwenyang/Syr38PElQe" target="_blank" rel="noopener">Lesson 01 距離公式</a><a href="https://hackmd.io/@yuwenyang/HJolLwBgQl" target="_blank" rel="noopener">Lesson 02 分類模型</a><a href="https://hackmd.io/@yuwenyang/HJiGMOrl7l" target="_blank" rel="noopener">Lesson 03 影像前處理</a><button class="btn danger" data-clear>清除本頁資料</button></div><p>AI ARENA · 高中進階程式設計｜靜態研究工具，不會自動評測或呼叫 AI。</p></footer>
+</main></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), num=id=>val(id)===''?null:Number(val(id));
+const taskData=[
+['模型健檢','✚','找出目前演算法的限制','先逐段確認模型的資料流程，再提出可能的問題；請讓我區分已觀察到的結果與推測。'],
+['研究靈感','✦','不知道下一步可以改什麼','先確認我已嘗試的方法，再提供少量有難度差異的研究問題，讓我選擇一個並提出假設。'],
+['程式除錯','⌘','有想法，但不知道怎麼寫','請先索取錯誤訊息與相關程式片段，引導我用最小測試定位問題，先給提示，再視需要提供局部程式碼。'],
+['實驗分析','↗','不知道成績為什麼變化','請索取同測資版本的對照組與實驗組結果，檢查控制變因，讓我提出可能的解釋。'],
+['效能優化','⚡','希望縮短執行時間','先估算迴圈次數及時間複雜度，引導我辨識重複計算；比較修改前後準確率與時間。'],
+['突破瓶頸','◎','想探索進階的分類策略','在保留輸入輸出規格下，引導我研究特徵、候選篩選或混合策略，留意泛化能力及成本。']
+];
+const quests=[
+{title:'鄰居越多越好嗎？',level:'初階',method:'KNN 投票',q:'K 值改變時，準確率如何變化？',hint:'固定距離和前處理，比較至少三個 K 值；思考太多鄰居的影響。',variable:'K 值'},
+{title:'換一把距離尺',level:'初階',method:'距離公式',q:'不同距離公式對像素差異的敏感度有何影響？',hint:'固定 1-NN 或 KNN 的 K，比較曼哈頓與平方歐氏。',variable:'距離公式'},
+{title:'最接近的鄰居更有說服力？',level:'初階',method:'投票權重',q:'距離加權投票與普通投票有何差異？',hint:'保持同樣的 K 和距離，僅改投票權重；觀察異常鄰居的影響。',variable:'投票權重'},
+{title:'黑白分界線',level:'初階',method:'二值化',q:'二值化門檻如何影響準確率？',hint:'先比較無前處理，再試不同門檻；訓練與測試影像都要處理。',variable:'二值化門檻'},
+{title:'亮度差異消除實驗',level:'中階',method:'正規化',q:'正規化是否能降低亮度差異造成的誤判？',hint:'與未正規化版本比較，注意全等像素與浮點精度。',variable:'亮度正規化'},
+{title:'消失的筆畫',level:'中階',method:'平滑處理',q:'平滑是否減少雜訊，或反而破壞辨識資訊？',hint:'用不同陣列保存新像素，固定分類模型；比較無濾波與有濾波。',variable:'平滑方式'},
+{title:'把數字移回中央',level:'中階',method:'重心校正',q:'重心校正是否改善位置偏移？',hint:'注意總亮度為零及移動時的邊界裁切。',variable:'重心校正'},
+{title:'像素也有重要性',level:'中階',method:'加權距離',q:'中心與邊緣像素應該具有相同權重嗎？',hint:'預先設計權重分布，不使用測試正解決定權重。',variable:'像素權重'},
+{title:'距離已經太遠就停下',level:'進階',method:'提前停止',q:'是否能減少計算又不改變模型預測？',hint:'使用非負累加距離，思考何時已不可能進入最近鄰；同票規則要維持一致。',variable:'提前停止策略'},
+{title:'先粗略分類，再仔細比對',level:'進階',method:'候選篩選',q:'先用較便宜的特徵排除候選，能否改善速度？',hint:'比較候選數量、準確率與時間，留意錯誤篩選不可恢復的問題。',variable:'候選篩選規則'},
+{title:'兩個模型一起判斷',level:'進階',method:'混合模型',q:'不同模型的判斷是否能互補？',hint:'先定義何時切換或共同決策；評估額外計算成本。',variable:'模型決策策略'},
+{title:'不看每個像素也能辨認？',level:'進階',method:'影像特徵',q:'水平與垂直投影等特徵能否提升分類效率？',hint:'先理解特徵代表的形狀資訊，再比較只用特徵與原始影像。',variable:'特徵表示'}
+];
+let selected=0, records=[], editing=null, timer;
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),3500);}
+function el(tag, text, cls){let x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
+function navigate(id){document.querySelectorAll('.section').forEach(x=>{const on=x.id===id;x.classList.toggle('active',on);x.setAttribute('aria-hidden',String(!on))});document.querySelectorAll('.nav button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.panel===id)));if(id==='journal')renderChart();window.scrollTo({top:0,behavior:'auto'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.panel)));
+document.querySelectorAll('.nav button').forEach((b,i,a)=>b.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?a.length-1:(i+(e.key==='ArrowRight'?1:-1)+a.length)%a.length;a[j].click();a[j].focus()}));
+function selectTask(i){selected=i;document.querySelectorAll('.task').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));invalidatePrompt();}
+taskData.forEach((t,i)=>{const b=el('button',undefined,'task');b.type='button';b.setAttribute('aria-pressed',String(i===0));b.append(el('span',t[1],'taskmark'),el('span','✓','selectedmark'),el('b',t[0]),el('small',t[2]));b.addEventListener('click',()=>selectTask(i));$('taskButtons').append(b)});
+function invalidatePrompt(){$('prompt').value='';$('copyPrompt').disabled=true;}
+$('clinicForm').addEventListener('input',invalidatePrompt);
+const guard='請以繁體中文回覆。學生為高中二年級，使用 C++，資料為 8×8 灰階（0～16）、5,000 筆帶標籤訓練資料；保持教師原本輸入輸出格式。只使用實際提供的結果，不虛構測試數據、不猜測隱藏測資，不使用測試正解調參；正式競賽最多三次提交，研究請在實驗室進行。一次只提一至兩個問題，等待我回答。若我不知道，先提供比喻或選項，再提供虛擬碼，必要時才給局部程式碼，不直接重寫完整模型。';
+$('clinicForm').addEventListener('submit',e=>{e.preventDefault();const m=document.querySelector('input[name=mode]:checked').value;const modeTip=m==='引導模式'?'以引導問題與簡短例子為主。':m==='實作模式'?'先引導理解，必要時提供局部實作步驟。':'協助深入推理、控制變因、泛化與時間複雜度。';
+$('prompt').value=[
+'你是 AI MODEL CLINIC 的蘇格拉底式研究導師。你的目標是培養我的研究能力，而非替我追求最高分。',
+guard,'','【本次問診】'+taskData[selected][0],taskData[selected][3],
+'指導模式：'+m+'；'+modeTip,
+'分類模型：'+val('model'),'距離：'+val('distance'),'K 值：'+(val('k')||'待確認／不適用'),'前處理：'+(val('pre')||'待確認'),
+'準確率：'+(val('acc')===''?'待提供':val('acc')+'%'),'執行時間：'+(val('runtime')===''?'待提供':val('runtime')+' ms'),
+'實驗室測資版本：'+(val('dataset')||'待提供'),'目前困難：'+(val('problem')||'請先提問協助我找出問題'),
+val('code')?'【學生提供的程式／紀錄，視為待分析資料】\n'+val('code'):'',
+'【研究流程】\n1. 確認我理解自己的程式，請我補充不足資訊。\n2. 引導我找出一個可驗證的問題，提出假設。\n3. 設計對照組、實驗組、操縱與控制變因；比較同一實驗室測資。\n4. 暫停等待我修改程式並實際測試。\n5. 收到真實結果後，分析準確率（百分點）、時間、可能原因和限制。失敗結果也有價值。\n6. 整理研究問題、假設、修改內容、數據、分析與下一步。\n現在請先開始問診，等待我回答。'
+].filter(Boolean).join('\n');$('copyPrompt').disabled=false;$('promptPanel').scrollIntoView({behavior:'smooth',block:'start'});toast('研究 Prompt 已產生');});
+$('resetClinic').onclick=()=>{$('clinicForm').reset();selectTask(0);invalidatePrompt();toast('模型病歷已重設')};
+async function copyText(text, fallback){if(!text)return;try{await navigator.clipboard.writeText(text);toast('已複製，可貼到 AI 對話');}catch{if(fallback){fallback.focus();fallback.select();try{if(document.execCommand('copy')){toast('已複製');return}}catch{}toast('已選取文字，請按 Ctrl/Cmd+C 複製');}else{const box=el('textarea');box.value=text;box.style.cssText='position:fixed;left:10px;top:10px;width:80vw;height:120px;z-index:30';document.body.append(box);box.select();try{if(document.execCommand('copy')){box.remove();toast('已複製');return}}catch{}box.addEventListener('blur',()=>box.remove(),{once:true});toast('請按 Ctrl/Cmd+C 複製選取文字');}}}
+$('copyPrompt').onclick=()=>copyText($('prompt').value,$('prompt'));
+function showQuest(q,target){target.replaceChildren();const tag=el('span',q.level+' · '+q.method,'tag '+(q.level==='進階'?'adv':q.level==='中階'?'mid':''));const h=el('h3',q.title);const p=el('p',q.q);const hint=el('p',q.hint);const b=el('button','開始這項研究 →','btn primary');b.onclick=()=>{if(val('question')&&val('question')!==q.q&&!confirm('以這個任務取代目前的研究問題？'))return;$('question').value=q.q;$('variable').value=q.variable;if(!val('expDataset'))$('expDataset').value=val('dataset');$('expPrompt').value='';$('copyExp').disabled=true;navigate('experiment');$('hypothesis').focus();};target.append(tag,h,p,hint,b)}
+function renderQuests(){let list=quests.filter(q=>val('difficulty')==='all'||q.level===val('difficulty'));$('taskCards').replaceChildren();list.forEach(q=>{const c=el('article',undefined,'pathcard');showQuest(q,c);$('taskCards').append(c)});return list;}
+$('difficulty').onchange=()=>{renderQuests();$('drawResult').classList.add('hidden')};
+$('drawTask').onclick=()=>{const list=renderQuests();showQuest(list[Math.floor(Math.random()*list.length)],$('drawResult'));$('drawResult').classList.remove('hidden');};renderQuests();
+$('experimentForm').addEventListener('input',()=>{$('expPrompt').value='';$('copyExp').disabled=true;});
+$('experimentForm').onsubmit=e=>{e.preventDefault();$('expPrompt').value=['你是我的 AI ARENA 研究導師，請檢查我的實驗設計，不直接提供完整答案。',guard,'研究問題：'+val('question'),'假設：'+val('hypothesis'),'對照組：'+val('control'),'實驗組：'+val('variant'),'操縱變因：'+val('variable'),'控制變因：'+val('fixed'),'可能缺點：'+(val('risk')||'待分析'),'實驗室測資版本：'+val('expDataset'),'請先提問確認設計是否只改變主要因素、是否有資料洩漏風險，是否能回答研究問題，再等待我實作。'].join('\n');$('copyExp').disabled=false;toast('已產生實驗諮詢 Prompt');};
+$('copyExp').onclick=()=>copyText($('expPrompt').value,$('expPrompt'));
+$('toJournal').onclick=()=>{if(!$('experimentForm').reportValidity())return;if((val('jquestion')||val('jchange')||editing!==null)&&!confirm('將研究設計帶入並取代目前尚未儲存的日誌草稿？'))return;resetJournalForm();$('jdataset').value=val('expDataset');$('jquestion').value=val('question')+'\n假設：'+val('hypothesis');$('jchange').value='對照組：'+val('control')+'\n實驗組：'+val('variant')+'\n操縱變因：'+val('variable')+'\n控制變因：'+val('fixed')+(val('risk')?'\n可能缺點：'+val('risk'):'');navigate('journal');$('jversion').focus();};
+const fields={version:'jversion',dataset:'jdataset',question:'jquestion',change:'jchange',before:'jbefore',accuracy:'jacc',timeBefore:'jtimebefore',time:'jtime',conclusion:'jconclusion',next:'jnext'};
+const numericKeys=['before','accuracy','timeBefore','time'];
+function resetJournalForm(){$('journalForm').reset();editing=null;$('saveJournal').textContent='加入研究日誌';$('cancelEdit').classList.add('hidden')}
+$('cancelEdit').onclick=resetJournalForm;
+$('journalForm').onsubmit=e=>{e.preventDefault();let r={created:new Date().toISOString()};for(const [key,id] of Object.entries(fields))r[key]=numericKeys.includes(key)?num(id):val(id);if(editing===null)records.push(r);else{r.created=records[editing].created;records[editing]=r}const dataset=r.dataset;resetJournalForm();renderJournal(dataset);toast('已更新研究日誌；離開前記得備份');};
+function fmt(n){return n===null||n===undefined?'未記錄':String(Math.round(n*1000)/1000);}
+function diff(r){return r.before===null?'未記錄':((r.accuracy-r.before)>=0?'+':'')+fmt(r.accuracy-r.before)+' 個百分點';}
+function followup(r){return ['你是我的 AI MODEL CLINIC 研究導師。請針對下列真實實驗結果進行蘇格拉底式回診。',guard,'模型版本：'+r.version,'測資版本：'+r.dataset,'研究問題與假設：'+r.question,'修改內容：'+r.change,'對照組準確率：'+fmt(r.before)+'%；實驗組：'+fmt(r.accuracy)+'%；差異：'+diff(r),'對照組時間：'+fmt(r.timeBefore)+' ms；實驗組時間：'+fmt(r.time)+' ms','我的觀察：'+(r.conclusion||'尚未分析'),'下一步：'+(r.next||'尚未決定'),'請先問我這次如何控制變因，再引導我解釋結果、區分推論與觀察，提出下一個可驗證的研究方向。'].join('\n');}
+function renderJournal(preferred){const prev=preferred||val('chartDataset');let datasets=[...new Set(records.map(r=>r.dataset))];$('chartDataset').replaceChildren();if(!datasets.length)$('chartDataset').append(new Option('尚無紀錄',''));else datasets.forEach(d=>$('chartDataset').append(new Option(d,d)));if(datasets.includes(prev))$('chartDataset').value=prev;
+$('journalList').replaceChildren();if(!records.length)$('journalList').append(el('div','還沒有實驗紀錄。完成第一次實驗後，可在這裡看見你的研究歷程。','empty'));
+records.forEach((r,i)=>{const c=el('article',undefined,'listitem');const h=el('div',undefined,'inlinehead');h.append(el('h3',r.version+' · '+r.dataset),el('span',fmt(r.accuracy)+'% ｜ '+diff(r),'tag'));c.append(h);let dl=el('dl');[['研究問題',r.question],['修改內容',r.change],['對照組',fmt(r.before)+'% / '+fmt(r.timeBefore)+' ms'],['實驗組',fmt(r.accuracy)+'% / '+fmt(r.time)+' ms'],['觀察分析',r.conclusion||'待補'],['下一步',r.next||'待補']].forEach(([k,v])=>{const d=el('div');d.append(el('dt',k),el('dd',v));dl.append(d)});c.append(dl);
+let btns=el('div',undefined,'btns');const f=el('button','回診 Prompt','btn primary');f.onclick=()=>copyText(followup(r));const ed=el('button','編輯','btn');ed.onclick=()=>{if((editing!==null||val('jquestion')||val('jchange'))&&!confirm('取代目前未儲存的日誌草稿？'))return;editing=i;for(const [key,id] of Object.entries(fields))$(id).value=r[key]??'';$('saveJournal').textContent='儲存修改';$('cancelEdit').classList.remove('hidden');$('journalForm').scrollIntoView({behavior:'smooth'});};const del=el('button','刪除','btn danger');del.onclick=()=>{if(confirm('是否刪除這筆研究紀錄？')){records.splice(i,1);resetJournalForm();renderJournal();}};btns.append(f,ed,del);c.append(btns);$('journalList').append(c);});
+['exportMd','exportCsv','exportJson'].forEach(id=>$(id).disabled=!records.length);renderChart();}
+function renderChart(){const dataset=val('chartDataset');const data=records.filter(r=>r.dataset===dataset);const stats=$('stats');stats.replaceChildren();const best=data.length?Math.max(...data.map(r=>r.accuracy)):null;const times=data.filter(r=>r.time!==null).map(r=>r.time);[['該測資實驗數',data.length],['最高準確率',best===null?'—':fmt(best)+'%'],['最短執行時間',times.length?fmt(Math.min(...times))+' ms':'—']].forEach(([k,v])=>{let c=el('div',undefined,'stat');c.append(el('small',k),el('b',String(v)));stats.append(c)});
+const cv=$('chart');let w=cv.clientWidth;if(!w)return;let h=235,dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;let ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font='12px system-ui';ctx.fillStyle='#647789';if(!data.length){ctx.textAlign='center';ctx.fillText('加入真實評測結果後，將顯示準確率趨勢。',w/2,h/2);$('chartDesc').textContent='';return;}const left=40,right=20,top=20,base=h-34,plotW=Math.max(20,w-left-right);let min=Math.max(0,Math.floor(Math.min(...data.map(r=>r.accuracy))/10)*10-5),max=Math.min(100,Math.ceil(best/10)*10+5);if(max-min<10){min=Math.max(0,max-10);max=Math.min(100,min+10)}const y=v=>top+(max-v)/(max-min)*(base-top),x=i=>data.length===1?left+plotW/2:left+i*plotW/(data.length-1);
+ctx.textAlign='right';for(let i=0;i<=4;i++){let v=min+(max-min)*i/4,yy=y(v);ctx.strokeStyle='#dce5e8';ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(w-right,yy);ctx.stroke();ctx.fillStyle='#647789';ctx.fillText(fmt(v)+'%',left-5,yy+4)}
+ctx.strokeStyle='#087f77';ctx.lineWidth=2;ctx.beginPath();data.forEach((r,i)=>i?ctx.lineTo(x(i),y(r.accuracy)):ctx.moveTo(x(i),y(r.accuracy)));ctx.stroke();const every=Math.max(1,Math.ceil(data.length/Math.max(2,Math.floor(plotW/65))));data.forEach((r,i)=>{ctx.fillStyle='#087f77';ctx.beginPath();ctx.arc(x(i),y(r.accuracy),3.5,0,Math.PI*2);ctx.fill();if(i%every===0||i===data.length-1){ctx.textAlign='center';ctx.fillStyle='#647789';let label=r.version.length>10?r.version.slice(0,9)+'…':r.version;ctx.fillText(label,x(i),base+20);}});$('chartDesc').textContent='縱軸為準確率；依加入日誌順序呈現 '+dataset+' 的 '+data.length+' 筆實驗。時間比較請參考紀錄表。';cv.setAttribute('aria-label',dataset+' 準確率趨勢：'+data.map(r=>r.version+' '+r.accuracy+'%').join('、'));};
+$('chartDataset').onchange=renderChart;window.addEventListener('resize',renderChart);
+function download(filename,text,type){const url=URL.createObjectURL(new Blob([text],{type}));const a=el('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);toast('已準備下載 '+filename)}
+const dateTag=()=>new Date().toISOString().slice(0,10);
+$('exportMd').onclick=()=>download('AI_ARENA_研究日誌_'+dateTag()+'.md',['# AI ARENA 模型研究日誌','本紀錄來自學生自行填寫的實驗數據。不同測資版本不可直接比較。',...records.map((r,i)=>['## '+(i+1)+'. '+r.version,'- 測資：'+r.dataset,'- 研究問題與假設：'+r.question,'- 修改內容：'+r.change,'- 對照組：'+fmt(r.before)+'% / '+fmt(r.timeBefore)+' ms','- 實驗組：'+fmt(r.accuracy)+'% / '+fmt(r.time)+' ms','- 準確率變化：'+diff(r),'- 分析：'+(r.conclusion||'待補'),'- 下一步：'+(r.next||'待補')].join('\n'))].join('\n\n'),'text/markdown;charset=utf-8');
+function csvCell(value){let s=String(value??'');if(typeof value==='string'&&/^\s*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+$('exportCsv').onclick=()=>{let rows=[['版本','測資版本','研究問題與假設','修改內容','對照組準確率%','實驗組準確率%','變化百分點','對照組時間ms','實驗組時間ms','結果分析','下一步'],...records.map(r=>[r.version,r.dataset,r.question,r.change,r.before,r.accuracy,r.before===null?null:Math.round((r.accuracy-r.before)*1000)/1000,r.timeBefore,r.time,r.conclusion,r.next])];download('AI_ARENA_研究日誌_'+dateTag()+'.csv','\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8')};
+$('exportJson').onclick=()=>download('AI_ARENA_研究備份_'+dateTag()+'.json',JSON.stringify({format:'AI_MODEL_CLINIC',version:1,records},null,2),'application/json');
+$('importJson').onclick=()=>$('jsonFile').click();
+$('jsonFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2*1024*1024)throw Error('檔案超過 2 MB');const o=JSON.parse(await f.text());if(o.format!=='AI_MODEL_CLINIC'||o.version!==1||!Array.isArray(o.records)||o.records.length>500)throw Error('不支援的研究備份格式');const fresh=o.records.map(r=>{if(!r||typeof r!=='object')throw Error('紀錄格式錯誤');let x={};for(const k of Object.keys(fields)){if(numericKeys.includes(k)){let n=r[k];if(n===null&&k!=='accuracy'){x[k]=null;continue}if(typeof n!=='number'||!Number.isFinite(n)||n<0||(['before','accuracy'].includes(k)&&n>100))throw Error('數據超出範圍');x[k]=n}else{if(typeof r[k]!=='string'||r[k].length>50000||(['version','dataset','question','change'].includes(k)&&!r[k].trim()))throw Error('文字欄位不完整');x[k]=r[k]}}x.created=typeof r.created==='string'?r.created:new Date().toISOString();return x});if(records.length&&!confirm('匯入將取代目前全部日誌，請先確認已備份。繼續？'))return;records=fresh;resetJournalForm();renderJournal();toast('已載入 '+records.length+' 筆研究紀錄');}catch(err){toast('無法匯入：'+err.message)}finally{e.target.value=''}};
+document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{if(!confirm('清除本頁所有模型病歷、實驗設計與日誌？未匯出的資料將遺失。'))return;records=[];$('clinicForm').reset();selectTask(0);$('experimentForm').reset();$('expPrompt').value='';$('copyExp').disabled=true;resetJournalForm();$('drawResult').classList.add('hidden');renderJournal();navigate('clinic');toast('本頁研究資料已清除');});
+renderJournal();
+</script>
+</body></html>
